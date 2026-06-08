@@ -1,6 +1,6 @@
 # su26-ai301-contribution
 
-# Contribution [#]: [Issue Title]
+# Contribution #1: [Feature][Retrieval] GLM-OCR
 
 **Contribution Number:** 1  
 **Student:** Thalapathy  
