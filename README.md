@@ -2,16 +2,36 @@
 
 # Contribution [#]: [Issue Title]
 
-**Contribution Number:** [1 / 2 / 3]  
-**Student:** [Your Name]  
-**Issue:** [GitHub issue link]  
-**Status:** [Phase I / Phase II / Phase III / Phase IV] [In Progress / Complete]
+**Contribution Number:** 1  
+**Student:** Thalapathy  
+**Issue:** https://github.com/RailtownAI/railtracks/issues/1175  
+**Status:** Phase I — Complete 
 
 ---
 
 ## Why I Chose This Issue
 
-[1-2 paragraphs explaining why this issue interests you, how it matches your skills/learning goals, what you hope to learn]
+I chose this issue because it sits squarely at the intersection of two areas I've
+worked in professionally: retrieval-augmented generation and LLM systems
+integration. At Amazon, I built RAG pipelines, MCP microservices, and LangChain
+orchestration flows — the exact kind of architecture that railtracks is designed
+to support. Adding GLM-OCR as a structured OCR loader to the retrieval pipeline
+is not an abstract exercise for me; it's the kind of work I have done in production,
+which means I can move through the implementation phase with confidence rather than
+spending weeks learning the domain from scratch. The issue also maps to a file path
+I can immediately orient around (`packages/railtracks/src/railtracks/retrieval/loaders/`)
+and a base class I can read and extend (`BaseOCRLoader`), which gives Phase II a
+concrete starting point.
+
+Beyond skill match, I chose this issue because of what it teaches. The design
+questions the maintainer documented — structured vs. flat output, PDF fast path,
+multiple deployment modes (Zhipu cloud API, self-hosted vLLM/SGLang, Ollama, MLX)
+— are real architectural decisions I want to work through on a real codebase. I
+also want to deepen my understanding of how layout-aware chunking improves
+downstream retrieval quality, since most RAG pipelines I have built treat OCR output
+as flat text and throw away the document structure. This issue forces me to think
+carefully about that tradeoff, which is a transferable insight I will carry into
+future ML system design.
 
 ---
 
