@@ -116,15 +116,38 @@ pytest packages/railtracks/tests/unit_tests/   # 1589 passed, 6 skipped, 0 faile
 
 ### Steps to Reproduce
 
-1. [Step 1]
-2. [Step 2]
-3. [Observed result]
+This is a feature-request gap, not a missing-feature bug. The steps confirm that
+GLM-OCR does not exist anywhere in the package.
+
+1. Clone railtracks and install dependencies (see Environment Setup above).
+2. Open `packages/railtracks/src/railtracks/retrieval/loaders/base_ocr.py` — note
+   that `BaseOCRLoader._ocr_image()` has the signature:
+   ```python
+   async def _ocr_image(self, image: PIL.Image.Image) -> str
+   ```
+3. Run `scripts/repro_issue_1175.py`, which loads
+   `tests/end_to_end/images/random1.png` as a PIL image and calls
+   `PyPDFOCRLoader._ocr_image()` directly.
+4. Observe output: `type()` is `<class 'str'>`, value is `''` (Tesseract found no
+   text in the sample image — expected; the contract is "may return empty string if
+   no text found").
+5. Run:
+   ```
+   grep -ri "glmocr\|glm-ocr\|GLMOCRLoader" packages/
+   ```
+   Result: zero matches, confirming no GLM-OCR code exists anywhere in the package.
+
+**Expected (per #1175):** a `GLMOCRLoader` class exists and returns structured output
+(markdown, bounding boxes, table data) via an `OCRResult` type.
+
+**Actual:** only `PyPDFOCRLoader` exists; `_ocr_image()` returns flat `str` only;
+no `OCRResult` type or GLM-OCR code anywhere in the package.
+
+Reproduced twice with identical results.
 
 ### Reproduction Evidence
 
-- **Commit showing reproduction:** [Link to commit in your fork]
-- **Screenshots/logs:** [If applicable]
-- **My findings:** [What you discovered during reproduction]
+- **Branch:** https://github.com/contactvishwav/railtracks/tree/fix-issue-1175
 
 ---
 
@@ -142,20 +165,41 @@ pytest packages/railtracks/tests/unit_tests/   # 1589 passed, 6 skipped, 0 faile
 
 Using UMPIRE framework (adapted):
 
-**Understand:** [Restate the problem]
+**Understand:** railtracks' retrieval loaders have no GLM-OCR option. The existing
+`BaseOCRLoader._ocr_image()` contract returns a flat `str`, discarding document
+structure (tables, formulas, layout) that GLM-OCR's 0.9B multimodal model can produce.
 
-**Match:** [What similar patterns/solutions exist in the codebase?]
+**Match:** `PyPDFOCRLoader` (`loaders/pdf_ocr_loader.py`) is the closest pattern:
+module-level dependency guard with `try/except ImportError` and an install hint;
+`__init__` validates config eagerly with descriptive `ValueError`s;
+`_ocr_image()` wraps the blocking call in `asyncio.to_thread`.
 
-**Plan:** [Step-by-step implementation plan]
-1. [Modify file X to do Y]
-2. [Add function Z]
-3. [Update tests]
+**Plan:**
+1. Add a new `OCRResult` type (likely `retrieval/models.py`) representing structured
+   output: markdown text, bounding boxes, table data.
+2. Extend `BaseOCRLoader` (`loaders/base_ocr.py`) with an optional
+   `_ocr_image_structured() -> OCRResult` method; default `_ocr_image()` falls back
+   to flattening `OCRResult.markdown` to `str` — preserving backward compatibility
+   with `PyPDFOCRLoader`.
+3. Create `loaders/glm_ocr_loader.py` with `GLMOCRLoader(BaseOCRLoader)`, following
+   `PyPDFOCRLoader`'s dependency-guard and `asyncio.to_thread` pattern.
+4. Add a `glm` optional-dependency group to `packages/railtracks/pyproject.toml`
+   for the `glmocr` package.
+5. Export `GLMOCRLoader` from `loaders/__init__.py`, matching how `BaseOCRLoader`
+   is currently exported.
+6. Support the `mode`/`endpoint` config knob from the issue for GLM-OCR's three
+   deployment modes: Zhipu cloud API, self-hosted vLLM/SGLang, Ollama/MLX.
 
-**Implement:** [Link to your branch/commits as you work]
+**Implement:** See branch `fix-issue-1175` (Phase III).
 
-**Review:** [Self-review checklist - does it follow the project's contribution guidelines?]
+**Review:** Will review `packages/railtracks/CONTRIBUTING.md` for commit message and
+PR conventions before opening the PR. Note: found and will raise a separate issue for
+the incomplete extras list in `CONTRIBUTING.md` (gap found during setup).
 
-**Evaluate:** [How will you verify it works?]
+**Evaluate:** New unit tests in
+`tests/unit_tests/retrieval/loaders/test_glm_ocr_loader.py` covering
+`GLMOCRLoader._ocr_image_structured()` and its `_ocr_image()` fallback flattening.
+Run full unit test suite (1589 currently passing) to confirm no regressions.
 
 ---
 
