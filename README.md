@@ -59,7 +59,60 @@ future ML system design.
 
 ### Environment Setup
 
-[Notes on setting up your local development environment - challenges you faced, how you solved them]
+**Tools:** uv 0.11.21 (Homebrew), Python 3.11.0rc2
+
+**Install steps:**
+
+1. Install uv:
+   ```
+   brew install uv
+   ```
+
+2. Sync dev dependencies:
+   ```
+   uv sync --group dev
+   ```
+
+3. Install the package with all extras needed by the unit test suite:
+   ```
+   uv pip install -e "packages/railtracks[all,retrieval-core,huggingface,sql,aws]" --python .venv/bin/python
+   ```
+
+**Issue 1 — `uv.lock` encoded as UTF-16 LE**
+
+`uv sync` failed immediately with:
+
+```
+error: stream did not contain valid UTF-8
+```
+
+The lock file in the upstream repo was saved with Windows UTF-16 LE encoding.
+uv requires UTF-8. Fix:
+
+```
+iconv -f UTF-16 -t UTF-8 uv.lock > /tmp/uv.lock.utf8 && mv /tmp/uv.lock.utf8 uv.lock
+```
+
+**Issue 2 — `CONTRIBUTING.md` understates required extras**
+
+`CONTRIBUTING.md` says to install `railtracks[all]`, but `[all]` only pulls in the
+`visual` and `portkey` extras. The unit test suite also requires:
+
+| Extra | Packages pulled in |
+|---|---|
+| `retrieval-core` | numpy, scikit-learn |
+| `huggingface` | datasets |
+| `sql` | sqlalchemy |
+| `aws` | boto3 |
+
+The install command in step 3 above includes all four.
+
+**Verification:**
+
+```
+python -c "import railtracks"   # railtracks 1.0.0 ✓
+pytest packages/railtracks/tests/unit_tests/   # 1589 passed, 6 skipped, 0 failed ✓
+```
 
 ### Steps to Reproduce
 
