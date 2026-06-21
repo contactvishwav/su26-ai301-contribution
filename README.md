@@ -5,7 +5,7 @@
 **Contribution Number:** 1  
 **Student:** Thalapathy  
 **Issue:** https://github.com/RailtownAI/railtracks/issues/1175  
-**Status:** Phase I — Complete 
+**Status:** Phase III — Complete
 
 ---
 
@@ -207,36 +207,66 @@ Run full unit test suite (1589 currently passing) to confirm no regressions.
 
 ### Unit Tests
 
-- [ ] Test case 1: [Description]
-- [ ] Test case 2: [Description]
-- [ ] Test case 3: [Description]
+6 tests in `tests/unit_tests/retrieval/loaders/test_glm_ocr_loader.py`:
+
+- `test_cloud_mode_returns_str` — cloud mode `_ocr_image()` returns a `str`
+- `test_structured_mode_returns_ocr_result` — `_ocr_image_structured()` returns an `OCRResult`
+- `test_local_mode_requires_endpoint` — local mode raises `ValueError` when no endpoint provided
+- `test_missing_dependency_guard` — importing without `glmocr` raises `ImportError` with install hint
+- `test_ocr_image_structured_consistency` — `_ocr_image()` equals `_ocr_image_structured().to_text()`
+- `test_ocr_result_to_text` — `OCRResult.to_text()` correctly flattens markdown to plain `str`
+
+All tests use `MagicMock`/`AsyncMock` — no real API key or network required.
+
+Full unit test suite: 1639 passed, 5 skipped, 0 failed ✓
 
 ### Integration Tests
 
-- [ ] Integration scenario 1
-- [ ] Integration scenario 2
+[Deferred — GLM-OCR requires a cloud API key or self-hosted endpoint]
 
 ### Manual Testing
 
-[What you tested manually and results]
+[Deferred — no local GLM-OCR model available in dev environment]
 
 ---
 
 ## Implementation Notes
 
-### Week [X] Progress
+### What I Built
 
-[What you built this week, challenges faced, decisions made]
+- Added `OCRResult` dataclass to `retrieval/models.py` with fields: `markdown` (str),
+  `bboxes` (list[dict]), `tables` (list[dict]), and a `to_text()` convenience method
+  for flattening to plain str.
+- Extended `BaseOCRLoader` (`loaders/base_ocr.py`) with optional
+  `_ocr_image_structured() -> OCRResult`; default implementation wraps `_ocr_image()`
+  output for full backward compatibility with `PyPDFOCRLoader`.
+- Created `loaders/glm_ocr_loader.py` with `GLMOCRLoader(BaseOCRLoader)` and
+  `GLMOCRPDFLoader` subclass, following `PyPDFOCRLoader`'s dependency-guard and
+  `asyncio.to_thread` patterns exactly.
+- Added `[glm]` optional extra to `pyproject.toml`.
+- Exported `GLMOCRLoader` and `GLMOCRPDFLoader` from `loaders/__init__.py`.
 
-### Week [Y] Progress
+### Files Modified
 
-[Continue documenting as you work]
+- `packages/railtracks/src/railtracks/retrieval/models.py`
+- `packages/railtracks/src/railtracks/retrieval/__init__.py`
+- `packages/railtracks/src/railtracks/retrieval/loaders/base_ocr.py`
+- `packages/railtracks/src/railtracks/retrieval/loaders/__init__.py`
+- `packages/railtracks/pyproject.toml`
+
+### Files Added
+
+- `packages/railtracks/src/railtracks/retrieval/loaders/glm_ocr_loader.py`
+- `tests/unit_tests/retrieval/loaders/test_glm_ocr_loader.py`
 
 ### Code Changes
 
-- **Files modified:** [List]
-- **Key commits:** [Links to important commits]
-- **Approach decisions:** [Why you chose certain approaches]
+- **Branch:** https://github.com/contactvishwav/railtracks/tree/fix-issue-1175
+
+### Challenges Faced
+
+[Fill this in after implementation — note any surprises, design decisions made,
+or places where the plan changed based on what you found in the code]
 
 ---
 
