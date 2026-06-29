@@ -5,7 +5,7 @@
 **Contribution Number:** 1  
 **Student:** Thalapathy  
 **Issue:** https://github.com/RailtownAI/railtracks/issues/1175  
-**Status:** Phase III — Complete
+**Status:** Phase IV — Complete
 
 ---
 
@@ -272,31 +272,40 @@ or places where the plan changed based on what you found in the code]
 
 ## Pull Request
 
-**PR Link:** [GitHub PR URL when submitted]
+**PR Link:** https://github.com/RailtownAI/railtracks/pull/1224
 
-**PR Description:** [Draft or final PR description - much of the content above can be adapted]
+**PR Description:**
 
-**Maintainer Feedback:**
-- [Date]: [Summary of feedback received]
-- [Date]: [How you addressed it]
+> **What does this PR do?** Adds `GLMOCRLoader` and `GLMOCRPDFLoader` to the railtracks
+> retrieval loaders pipeline, extending `BaseOCRLoader` with an optional
+> `_ocr_image_structured() -> OCRResult` method that returns structured output (markdown,
+> bounding boxes, tables) rather than flat `str`. Adds `OCRResult` dataclass, `glmocr`
+> as an optional `[glm]` extra, and 26 unit tests covering both loaders and the new
+> `OCRResult` type.
+>
+> **Why was this PR needed?** The existing `_ocr_image()` contract returns flat `str`,
+> discarding document structure that GLM-OCR's 0.9B multimodal model can produce.
+> Layout-aware structured output improves downstream chunking accuracy significantly
+> for RAG pipelines.
+>
+> Closes #1175
 
-**Status:** [Awaiting review / Iterating / Approved / Merged]
+**Acceptance Criteria:**
+- [x] 26 unit tests added
+- [x] 1639 passed, 5 skipped, 0 failed
+- [x] `ruff check` + `ruff format` both clean
+- [x] No breaking changes — existing `_ocr_image() -> str` contract preserved
+- [ ] GLM-OCR API response schema stubs pending live SDK verification
+
+**Maintainer Feedback:** None yet — PR opened 2026-06-28.
+
+**Status:** Awaiting review
 
 ---
 
 ## Learnings & Reflections
 
-### Technical Skills Gained
-
-[What you learned technically]
-
-### Challenges Overcome
-
-[What was hard and how you solved it]
-
-### What I'd Do Differently Next Time
-
-[Reflection on your process]
+To be updated after maintainer review.
 
 ---
 
