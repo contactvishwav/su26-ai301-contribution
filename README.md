@@ -5,7 +5,7 @@
 **Contribution Number:** 1  
 **Student:** Thalapathy  
 **Issue:** https://github.com/RailtownAI/railtracks/issues/1175  
-**Status:** Phase IV — Complete
+**Status:** Phase IV — Iterating
 
 ---
 
@@ -297,9 +297,15 @@ or places where the plan changed based on what you found in the code]
 - [x] No breaking changes — existing `_ocr_image() -> str` contract preserved
 - [ ] GLM-OCR API response schema stubs pending live SDK verification
 
-**Maintainer Feedback:** None yet — PR opened 2026-06-28.
+**Maintainer Feedback:**
+- 2026-07-05: soulFood5632 requested changes — remove loose TODO comments, move local
+  imports to module level (PEP 8), version-lock `glmocr` in `pyproject.toml`, revert
+  unintended `.gitignore` change. All addressed in commits `38b85e7`, `027f854`,
+  `dfa8b83`, `e424d33`.
+- 2026-07-05: Design questions on `_ocr_image_structured()` and `OCRResult` abstraction
+  pending input from @Amir-R25 and @Pooria90.
 
-**Status:** Awaiting review
+**Status:** Iterating
 
 ---
 
