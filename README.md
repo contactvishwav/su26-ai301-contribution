@@ -298,14 +298,17 @@ or places where the plan changed based on what you found in the code]
 - [ ] GLM-OCR API response schema stubs pending live SDK verification
 
 **Maintainer Feedback:**
-- 2026-07-05: soulFood5632 requested changes — remove loose TODO comments, move local
-  imports to module level (PEP 8), version-lock `glmocr` in `pyproject.toml`, revert
-  unintended `.gitignore` change. All addressed in commits `38b85e7`, `027f854`,
-  `dfa8b83`, `e424d33`.
-- 2026-07-05: Design questions on `_ocr_image_structured()` and `OCRResult` abstraction
-  pending input from @Amir-R25 and @Pooria90.
+- 2026-07-10: soulFood5632 (Member) requested changes across 6 threads:
+  1. Remove loose TODO comments from `glm_ocr_loader.py` — addressed in `38b85e7`
+  2. Move local imports (`io`, `base64`, `PIL`) to module level (PEP 8) — addressed in `027f854`
+  3. Version-lock `glmocr` in `pyproject.toml` — addressed in `dfa8b83`
+  4. Revert unintended `.gitignore` change — addressed in `e424d33`
+  5. Design question: is `_ocr_image_structured()` in `base_ocr.py` general enough? — awaiting @Amir-R25 and @Pooria90
+  6. Design question: is `OCRResult` in `models.py` general enough? — awaiting @Amir-R25 and @Pooria90
+- 2026-07-17: Reply posted on PR summarizing all changes and flagging the two pending
+  design questions. Awaiting maintainer response.
 
-**Status:** Iterating
+**Status:** Iterating — awaiting maintainer response
 
 ---
 
