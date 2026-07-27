@@ -307,6 +307,8 @@ or places where the plan changed based on what you found in the code]
   6. Design question: is `OCRResult` in `models.py` general enough? — awaiting @Amir-R25 and @Pooria90
 - 2026-07-17: Reply posted on PR summarizing all changes and flagging the two pending
   design questions. Awaiting maintainer response.
+- 2026-07-24: Week 2 — no new activity on PR; two design questions on
+  `_ocr_image_structured()` and `OCRResult` still pending @Amir-R25 and @Pooria90.
 
 **Status:** Iterating — awaiting maintainer response
 
