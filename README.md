@@ -5,7 +5,7 @@
 **Contribution Number:** 1  
 **Student:** Thalapathy  
 **Issue:** https://github.com/RailtownAI/railtracks/issues/1175  
-**Status:** Phase IV — Iterating
+**Status:** Phase IV — Iterating (awaiting re-review)
 
 ---
 
@@ -309,8 +309,17 @@ or places where the plan changed based on what you found in the code]
   design questions. Awaiting maintainer response.
 - 2026-07-24: Week 2 — no new activity on PR; two design questions on
   `_ocr_image_structured()` and `OCRResult` still pending @Amir-R25 and @Pooria90.
+- 2026-07-25: Alton1998 (Contributor) requested changes across 3 threads:
+  1. Apply Strategy pattern to `_call` dispatch — remove `mode` param, infer cloud/local
+     from `endpoint`, assign `self._call` at `__init__` time — addressed in `e131da6`
+  2. Merge `GLMOCRPDFLoader` into `GLMOCRLoader` as a single unified class — addressed
+     in `a4ba1a6`
+  3. Tests updated to match new API — addressed in `2a576ae`
+- 2026-07-25: @Amir-R25 agreed with Alton1998's point on unified single class.
+- 2026-08-08: Alton1998 commented: "Awesome PR! Love the work you put in
+  @contactvishwav. This is one of my favorite issues."
 
-**Status:** Iterating — awaiting maintainer response
+**Status:** Iterating — awaiting re-review
 
 ---
 
